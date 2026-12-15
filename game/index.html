@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns: The Mirrored Market</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="lantern-mark" aria-hidden="true"><span></span></div>
+      <div>
+        <h1>Twin Lanterns</h1>
+        <p id="scene-name">The Mirrored Market</p>
+      </div>
+    </div>
+    <div id="counter" aria-live="polite">
+      <strong id="remain">7</strong>
+      <span id="remain-label">differences remain</span>
+      <div id="pips" aria-hidden="true"></div>
+    </div>
+    <dl class="stats">
+      <div><dt>Score</dt><dd id="score">0</dd></div>
+      <div><dt>Time</dt><dd id="time">0:00</dd></div>
+      <div><dt>Streak</dt><dd id="streak">x0</dd></div>
+      <div><dt>Hints</dt><dd id="hints">3</dd></div>
+    </dl>
+  </header>
+  <nav id="toolbar" aria-label="Game controls">
+    <div id="levels" role="group" aria-label="Choose a scene"></div>
+    <p id="message" role="status" aria-live="polite">Click either picture where the twins disagree.</p>
+    <div class="actions">
+      <button id="hint" type="button">Hint <kbd>H</kbd></button>
+      <button id="restart" type="button">Restart <kbd>R</kbd></button>
+      <button id="sound" type="button" aria-pressed="true">Sound on <kbd>M</kbd></button>
+    </div>
+  </nav>
+  <section id="stage-wrap">
+    <canvas id="stage" width="1280" height="612" tabindex="0"
+      aria-label="Two near identical pictures. Click a difference in either picture, or use arrow keys and Enter."></canvas>
+    <div id="win" hidden>
+      <div class="win-card">
+        <p class="win-kicker">Scene complete</p>
+        <h2 id="win-title">Every twin reconciled</h2>
+        <p id="win-stats"></p>
+        <div class="win-actions">
+          <button id="again" type="button">Play again</button>
+          <button id="next" type="button">Next scene</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <span>Mouse: click either picture</span>
+    <span>Keys: arrows move the brass cursor, Tab swaps picture, Enter marks</span>
+    <span>Wrong guesses cost 50 points and 5 seconds</span>
+  </footer>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
